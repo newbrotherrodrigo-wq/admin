@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Gestor de Obras Pro</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SDKs obrigatórios -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #1a1f3a;
+      --bg-tertiary: #252b4a;
+      --text-primary: #e0e7ff;
+      --text-secondary: #a5b4fc;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-orange: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+    }
+
+    .light-theme {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background .3s ease, color .3s ease;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+
+    .led-button {
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(59,130,246,.25), rgba(139,92,246,.25));
+      border: 1px solid rgba(59,130,246,.4);
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    .led-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(59,130,246,.6);
+    }
+  </style>
+</head>
+
+<body class="h-full">
+  <div id="app" class="min-h-screen p-6">
+    <header class="flex justify-between items-center mb-6">
+      <h1 class="text-4xl font-bold" style="color: var(--accent-blue)">
+        Gestor de Obras Pro
+      </h1>
+      <button id="theme-toggle" class="led-button">🌙 Tema Escuro</button>
+    </header>
+
+    <main class="card text-center">
+      <p class="text-xl mb-4">Sistema carregado com sucesso ✅</p>
+      <p class="opacity-80">Seu <strong>index.html</strong> está pronto para uso.</p>
+    </main>
+  </div>
+
+  <script>
+    let isLight = false;
+    document.getElementById('theme-toggle').onclick = () => {
+      isLight = !isLight;
+      document.body.classList.toggle('light-theme');
+      document.getElementById('theme-toggle').textContent =
+        isLight ? '☀️ Tema Claro' : '🌙 Tema Escuro';
+    };
+  </script>
+</body>
+</html>
